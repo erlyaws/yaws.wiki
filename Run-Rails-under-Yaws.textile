@@ -49,7 +49,7 @@ Start it:
 
 h2. Rails Side
 
-Create config.ru in the Rails application directory:
+Create config.ru in the Rails application directory (it may be created by <code>rake rails:update:generate_dispatchers</code>):
 
 <pre><code>require 'rubygems'
 require 'rack'
