@@ -6,3 +6,4 @@
 * [[Root appmod]]
 * [[RSS]]
 * [[Run Rails under Yaws]]
+* [[Run Django under Yaws]]
