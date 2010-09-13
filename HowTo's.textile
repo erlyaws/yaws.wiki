@@ -5,3 +5,5 @@
 [[Yaws and trac]]
 
 [[ Yaws and gitweb]]
+
+[[Rewrite module]]
