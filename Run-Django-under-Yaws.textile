@@ -4,7 +4,8 @@ Details for running django with Fastcgi can be found at  "How to use Django with
 
 Let's say we have a running django instance on localhost, port 3000. First setup a virtual host in yaws config with:
 
-h3.yaws.conf
+h3. yaws.conf
+
 <pre>
 ...
 <server localhost>
@@ -23,7 +24,7 @@ h3.yaws.conf
 
 &lt;opaque&gt; directive allows adding any {key, value} couples to default configuration, which we will use in our mod_django.erl code.
 
-h3.mod_django.erl
+h3. mod_django.erl
 
 <pre>
 -module(mod_django).
@@ -74,3 +75,5 @@ compile mod_django.erl with:
 </pre>
 
 and place mod_django.beam in /yawsroot/var/lib/yaws/ebin/
+
+Enjoy your django application on Yaws.
