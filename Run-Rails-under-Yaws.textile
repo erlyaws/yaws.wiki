@@ -34,10 +34,10 @@ h3. mod_rails.erl
 
 out(Arg) ->
     case yaws_cgi:call_fcgi_responder(Arg) of
-        R1 when is_list(R1) ->
-            case proplists:get_value(status, R1) of
-                404 -> {page, Arg#arg.server_path};
-                _   -> R1
+        R when is_list(R) ->
+            case proplists:get_value(status, R) of
+                404 -> {page, Arg#arg.server_path};  % Let Yaws try to serve static files
+                _   -> R
             end;
 
         X -> X
