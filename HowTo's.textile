@@ -1,13 +1,8 @@
-[[Setup cgit]]
-
-[[Two-mode]]
-
-[[Yaws and trac]]
-
-[[ Yaws and gitweb]]
-
-[[Rewrite module]]
-
-[[Root appmod]]
-
-[[RSS]]
+* [[Setup cgit]]
+* [[Two-mode]]
+* [[Yaws and trac]]
+* [[ Yaws and gitweb]]
+* [[Rewrite module]]
+* [[Root appmod]]
+* [[RSS]]
+* [[Run Rails under Yaws]]
