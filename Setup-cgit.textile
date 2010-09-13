@@ -1,12 +1,12 @@
 You need to setup an appmod, which we name _cgit_ .
-In your _/etc/yaws.conf/_ :
+In your _/etc/yaws.conf_ :
 
 <pre>
 ...
 ebin_dir = /arkiv/home/www/site/www/cgit/ebi
 ...
  % in your server context
- appmods = &lt;cgit , cgit&gt;
+ appmods = <cgit , cgit>
 </pre>
 
 Then we have the appmod, as shown below:
