@@ -1,3 +1,5 @@
+Yaws should serve all static files in docroot, THEN appmods. Here's why...
+
 As I made my way through all of the DOC and all that Google had to offer.... and then a few postings on Erlyweb. I became apparent to me that root-appmod is a bad thing. In fact, with the exception of ONE edge use-case there is no real use. But first some background:
 
 When it comes to Appmod, yaws provides three options. None, one or many. Skipping the none. The one will only function in the barest of implementations. Where this page is the ONLY page/resource to be retrieved and all external resources are external.
@@ -10,7 +12,6 @@ yaws.conf:
    appmod = </,myappmod>
 
 </pre>
-
 
 myappmod.erl:
 
