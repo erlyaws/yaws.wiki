@@ -76,4 +76,6 @@ compile mod_django.erl with:
 
 and place mod_django.beam in /yawsroot/var/lib/yaws/ebin/
 
+Remember to add "FORCE_SCRIPT_NAME = ''":http://docs.djangoproject.com/en/dev/ref/settings/#force-script-name to your django project settings.py
+
 Enjoy your django application on Yaws.
