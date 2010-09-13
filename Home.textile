@@ -5,3 +5,7 @@ In general this wiki is intended for user docs that doesn't really fit into the 
 We have a list of minor [[HowTo's]] in this wiki.
 
 Feel free to add to the wiki.
+
+External links:
+* "Apache vs. Yaws":http://www.sics.se/~joe/apachevsyaws.html
+* "Replacing Apache with Yaws":http://thestaticvoid.com/post/2009/08/04/replacing-apache-with-yaws/
