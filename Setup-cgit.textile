@@ -1,0 +1,30 @@
+You need to setup an appmod, which we name _cgit_ .
+In your _/etc/yaws.conf/_ :
+
+<pre>
+...
+ebin_dir = /arkiv/home/www/site/www/cgit/ebi
+...
+ % in your server context
+ appmods = &lt;cgit , cgit&gt;
+</pre>
+
+Then we have the appmod, as shown below:
+
+<pre>
+-module(cgit).                                                                                                 
+-export([out/1]).                                                                                              
+
+%%% Compile:  erlc -I /usr/local/lib -o ebin cgit.erl                                                          
+
+-include_lib("yaws/include/yaws_api.hrl").                                                                     
+
+out(Arg) ->                                                                                                    
+    Pathinfo = Arg#arg.pathinfo,                                                                                                                                                              
+    Env = [{"PATH_INFO", Pathinfo},                                                                            
+           {"SCRIPT_NAME", "/cgit"}],                                                                                            
+   yaws_cgi:call_cgi(Arg, undefined, script(), Pathinfo, Env).                                                 
+
+script() ->                                                                                                    
+    "/var/www/htdocs/cgit/cgit.cgi".     
+</pre>
