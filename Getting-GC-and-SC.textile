@@ -4,6 +4,6 @@ Things in GC and SC may be useful, for example:
 * Server name (host:port as seen from the HTTP client)
 * ETS table for storing any application data for the application
 
-There is a process for each request. Yaws sets GC and SC in the process dictionary of the process of out/1 function. Thus in this function:
+There is a separate process for each request. Yaws sets GC and SC in the process dictionary. From a request processing process:
 * To get GC: get(gc)
 * To get SC: get(sc)
