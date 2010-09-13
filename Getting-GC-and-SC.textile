@@ -1,8 +1,8 @@
-See "Yaws internales":http://yaws.hyber.org/internals.yaws for information about GC and SC.
+See "Yaws internals":http://yaws.hyber.org/internals.yaws for information about GC and SC.
 
 Things in GC and SC may be useful, for example:
-* Servername
-* ETS table
+* Server name
+* ETS table to store any application data for the application
 
 There is a process for each request. Yaws sets GC and SC in the process dictionary of the process of out/1 function. Thus in this function:
 * To get GC: get(gc)
