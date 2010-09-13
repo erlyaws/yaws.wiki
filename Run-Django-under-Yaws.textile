@@ -4,7 +4,9 @@ Details for running django with Fastcgi can be found at  "How to use Django with
 
 Let's say we have a running django instance on localhost, port 3000. First setup a virtual host in yaws config with:
 
+h3.yaws.conf
 <pre>
+...
 <server localhost>
         port = 80
         listen = 0.0.0.0
@@ -16,8 +18,59 @@ Let's say we have a running django instance on localhost, port 3000. First setup
             static_paths = /media/   # we want to serv static files under /path/to/docroot/media/ from localhost:80/media/
         </opaque>
 </server>
+...
 </pre>
 
 &lt;opaque&gt; directive allows adding any {key, value} couples to default configuration, which we will use in our mod_django.erl code.
 
- 
+h3.mod_django.erl
+
+<pre>
+-module(mod_django).
+
+-compile(export_all).
+
+-include_lib("/nclude_path/include/yaws_api.hrl").
+
+out(Arg) ->
+
+    %% checking against the static path settings in opaque directive
+    case proplists:get_value("static_paths", Arg#arg.opaque) of 
+
+        P when is_list(P) ->
+            Sp = lists:filter(fun(Y) -> Y =/= [] end, 
+                lists:map(fun(X)-> string:strip(X) end, string:tokens(P, ","))),
+
+            case lists:filter(fun(Y) -> string:rstr(Arg#arg.server_path, Y) == 1 end, Sp) of
+                [_|_] ->
+
+                    %% request path matches one of the static paths
+                    error_logger:info_msg("static serving ~p~n",[Arg#arg.server_path]),
+                    {page, Arg#arg.server_path};
+
+                _ ->
+
+                case yaws_cgi:call_fcgi_responder(Arg) of
+                    R when is_list(R) ->
+                        case proplists:get_value(status, R) of
+                        404 -> 
+                            {page, Arg#arg.server_path}; % Let Yaws try to serve static files
+                        _  -> R
+                        end;
+
+                    X -> X
+                end
+            end;
+        _ ->
+
+            {page, Arg#arg.server_path} 
+
+    end.
+</pre>
+
+compile mod_django.erl with: 
+<pre>
+ erlc mod_django.erl 
+</pre>
+
+and place mod_django.beam in /yawsroot/var/lib/yaws/ebin/
