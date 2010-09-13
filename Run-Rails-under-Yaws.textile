@@ -1,4 +1,4 @@
-With the FastCGI support added by the commit 2fa66b064d72205ef4886199a043bedb083bb78c, it is possible to run Rails under Yaws. Remember to read the document of "yaws.conf":http://github.com/klacke/yaws/blob/master/man/yaws.conf.5 and "yaws_api":http://github.com/klacke/yaws/blob/master/man/yaws_api.5 (and "yaws.tex":http://github.com/klacke/yaws/blob/master/doc/yaws.tex about FastCGI.
+With the FastCGI support added by the commit 2fa66b064d72205ef4886199a043bedb083bb78c, it is possible to run Rails under Yaws. Remember to read the document of "yaws.conf":http://github.com/klacke/yaws/blob/master/man/yaws.conf.5 and "yaws_api":http://github.com/klacke/yaws/blob/master/man/yaws_api.5 (and "yaws.tex":http://github.com/klacke/yaws/blob/master/doc/yaws.tex) about FastCGI.
 
 For each incoming request, Yaws will open a TCP connection to Rails and talk to it via FastCGI protocol. This means you must run Rails at a host:port to listen to Yaws via FastCGI protocol.
 
