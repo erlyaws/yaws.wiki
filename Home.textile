@@ -1,8 +1,7 @@
 Welcome to the yaws wiki!
-We have a list of minor howtos in this wiki. In general this wiki is
-intended for user docs that doesn't really fit into the default
-docs found at <a href="http://yaws.hyber.org"> yaws.hyber.org </a>
 
-Feel free to add to the wiki
+In general this wiki is intended for user docs that doesn't really fit into the default docs found at "yaws.hyber.org":http://yaws.hyber.org. "doc":http://github.com/klacke/yaws/tree/master/doc and "man":http://github.com/klacke/yaws/tree/master/man directories in the source code may also be helpful.
 
-[[HowTo's]]
+We have a list of minor "howtos":[[HowTo's]] in this wiki.
+
+Feel free to add to the wiki.
