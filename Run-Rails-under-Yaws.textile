@@ -60,3 +60,5 @@ Rack::Handler::FastCGI.run(ActionController::Dispatcher.new, {:Port => 3000})</c
 Start it:
 
 <pre><code>$ rackup</code></pre>
+
+Now browse to <code>http://localhost:2999/</code> and you will see the Rails famous "Welcome aboard" page.
