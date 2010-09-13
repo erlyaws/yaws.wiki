@@ -9,3 +9,5 @@
 [[Rewrite module]]
 
 [[Root appmod]]
+
+[[RSS]]
