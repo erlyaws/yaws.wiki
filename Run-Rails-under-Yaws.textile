@@ -15,14 +15,14 @@ h3. yaws.conf
 <pre><code>logdir   = log
 ebin_dir = ebin
 
-&lt;server localhost&gt;
+<server localhost>
   port     = 2999
   listen   = 0.0.0.0
   listen_backlog = 100
-  appmods  = &lt;/, mod_rails&gt;
+  appmods  = </, mod_rails>
   docroot = path/to/rails/application/public/directory
   fcgi_app_server = localhost:3000
-&lt;/server&gt;</code></pre>
+</server></code></pre>
 
 h3. mod_rails.erl
 
@@ -32,15 +32,15 @@ h3. mod_rails.erl
 
 -include_lib("yaws/include/yaws_api.hrl").
 
-out(Arg) -&gt;
+out(Arg) ->
     case yaws_cgi:call_fcgi_responder(Arg) of
-        R1 when is_list(R1) -&gt;
+        R1 when is_list(R1) ->
             case proplists:get_value(status, R1) of
-                404 -&gt; {page, Arg#arg.server_path};
-                _   -&gt; R1
+                404 -> {page, Arg#arg.server_path};
+                _   -> R1
             end;
 
-        X -&gt; X
+        X -> X
     end.</code></pre>
 
 Start it:
