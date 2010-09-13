@@ -1,0 +1,62 @@
+With the FastCGI support added by the commit http://github.com/klacke/yaws/commit/2fa66b064d72205ef4886199a043bedb083bb78c, it is possible to run Rails under Yaws. Remember to read the document of yaws.conf and yaws_api about FastCGI.
+
+For each incoming request, Yaws will open a TCP connection to Rails and talk to it via FastCGI protocol. This means you must run Rails at a host:port to listen to Yaws via FastCGI protocol.
+
+h2. Yaws Side
+
+h3. FCGI_READ_TIMEOUT_MSECS
+
+Rails may respond slow to Yaws. To avoid timeout at Yaws side, edit yaws_cgi.erl to increase <code>FCGI_READ_TIMEOUT_MSECS</code> to a proper number, example:
+
+<pre><code>-define(FCGI_READ_TIMEOUT_MSECS, 10000).</code></pre>
+
+h3. yaws.conf
+
+<pre><code>logdir   = log
+ebin_dir = ebin
+
+&lt;server localhost&gt;
+  port     = 2999
+  listen   = 0.0.0.0
+  listen_backlog = 100
+  appmods  = &lt;/, mod_rails&gt;
+  docroot = path/to/rails/application/public/directory
+  fcgi_app_server = localhost:3000
+&lt;/server&gt;</code></pre>
+
+h3. mod_rails.erl
+
+<pre><code>-module(mod_rails).
+
+-compile(export_all).
+
+-include_lib("yaws/include/yaws_api.hrl").
+
+out(Arg) -&gt;
+    case yaws_cgi:call_fcgi_responder(Arg) of
+        R1 when is_list(R1) -&gt;
+            case proplists:get_value(status, R1) of
+                404 -&gt; {page, Arg#arg.server_path};
+                _   -&gt; R1
+            end;
+
+        X -&gt; X
+    end.</code></pre>
+
+Start it:
+
+<pre><code>$ yaws</code></pre>
+
+h2. Rails Side
+
+Create config.ru in the Rails application directory:
+
+<pre><code>require 'rubygems'
+require 'rack'
+
+require File.dirname(__FILE__) + '/config/environment'
+Rack::Handler::FastCGI.run(ActionController::Dispatcher.new, {:Port => 3000})</code></pre>
+
+Start it:
+
+<pre><code>$ rackup</code></pre>
