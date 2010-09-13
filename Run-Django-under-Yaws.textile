@@ -1,0 +1,23 @@
+With some minor changes, main concepts of "Run Rails under Yaws":http://wiki.github.com/klacke/yaws/run-rails-under-yaws apply here too.
+
+Details for running django with Fastcgi can be found at  "How to use Django with FastCGI, SCGI, or AJP":http://docs.djangoproject.com/en/dev/howto/deployment/fastcgi/
+
+Let's say we have a running django instance on localhost, port 3000. First setup a virtual host in yaws config with:
+
+<pre>
+<server localhost>
+        port = 80
+        listen = 0.0.0.0
+        appmods  = </, mod_django>
+        listen_backlog = 100
+        docroot = /path/to/docroot/
+        fcgi_app_server = 127.0.0.1:3000
+        <opaque>
+            static_paths = /media/   # we want to serv static files under /path/to/docroot/media/ from localhost:80/media/
+        </opaque>
+</server>
+</pre>
+
+&lt;opaque&gt; directive allows adding any {key, value} couples to default configuration, which we will use in our mod_django.erl code.
+
+ 
