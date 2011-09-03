@@ -35,16 +35,16 @@ with the backend spawn-fcgi running at 127.0.0.1 port 23457.
 
 * The actual moin.fcgi is invoked from spawn-fcgi. A ucspi-tcp tcpserver run file example:
 
-    #!/bin/sh
-    PATH=/usr/local/sbin:/usr/local/bin:/usr/bin:/bin; export PATH
-    exec 2>&1
-    exec setuidgid www \
-     /usr/local/bin/spawn-fcgi \
-     -n \
-     -a 127.0.0.1 -p 23457 \
-     -d /home/moin \
-     -- \
-     /home/moin/moin.fcgi
-    # end of run file
+        #!/bin/sh
+        PATH=/usr/local/sbin:/usr/local/bin:/usr/bin:/bin; export PATH
+        exec 2>&1
+        exec setuidgid www \
+         /usr/local/bin/spawn-fcgi \
+         -n \
+         -a 127.0.0.1 -p 23457 \
+         -d /home/moin \
+         -- \
+        /home/moin/moin.fcgi
+        # end of run file
 
 * The MoinMoin URL is at <code>http://moin.example.org/moin.fcgi</code>  
