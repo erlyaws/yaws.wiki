@@ -13,7 +13,7 @@ with the backend spawn-fcgi running at 127.0.0.1 port 23457.
         fcgi_app_server = 127.0.0.1:23457
     </server>
 
-### <code>/home/yaws/docs/moin.example.org</code> contains:
+### <code>/home/yaws/docs/moin.example.org/</code> contains:
 
     index.yaws <- redirection script to call moin.fcgi
     moin.fcgi  <- a dummy file for invoking FastCGI
