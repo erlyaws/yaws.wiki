@@ -1,3 +1,90 @@
+An example of a use-case where there is only one <code>appmod</code>. The universal controller.
+
+yaws.conf:
+
+<pre>
+   # ...
+   appmod = &lt;/,myappmod exclude_paths images&gt;
+   # ...
+</pre>
+
+myappmod.erl:
+
+<pre>
+    -module(myappmod).
+    -compile(export_all).
+
+    out(_) ->
+        {yssi,"myhtml.yaws"}.
+
+    shout(Word) ->
+        {ehtml, {em,[],Word}}.
+</pre>
+
+
+myhtml.yaws:
+
+<pre>
+    &lt;h1>say hello&lt;/h1&gt;
+
+    &lt;erl&gt;
+        out(A) ->
+            myappmod:shout("Tell me a tale").
+    &lt;/erl&gt;
+
+    &lt;img src="/images/logo.png" /&gt;
+</pre>
+
+If the <code>exclude_paths</code> directive is missing from the <code>appmod</code> declaration then the <code>&lt;img&gt;</code> tag is going to try to load the <code>logo.png</code> file using <code>myappmod</code>, essentially recursing the flow. Both <code>/</code> and <code>/image/logo.png</code> return the output of <code>out/1</code>. 
+
+NOTE:   
+I tried to experiment with <code><a href="http://yaws.hyber.org/yman.yaws?page=yaws_api">{page, Page}</a></code> instead of using <code>exclude_paths</code> directive but images are not displayed, although the response's Content Length is correct. (Try it with <code>shoppingcart/junk.png</code>.) It also returns anything else in the docroot just fine. 
+
+myhtml.yaws:
+
+<pre>
+    &lt;h1>say hello&lt;/h1&gt;
+
+    &lt;erl&gt;
+    out(A = #arg{pathinfo = Path}) ->
+        {page, A#arg.pathinfo}.
+    &lt;/erl&gt;
+
+    &lt;img src="/images/logo.png" /&gt;
+</pre>
+
+On the other hand, converting the shopping cart example into an appmod, images in the <code>shoppingcart</code> directory are returned and displayed.
+
+yaws.conf:
+<pre>
+    # ...
+    appmods =  <shoppingcart, shopcart>
+    # ...
+</pre>
+
+shoppingcart/shopcart.erl:
+<pre>
+out(A=#arg{pathinfo = "/loginpost.yaws"}) ->
+    loginpost(A);
+out(A = #arg{pathinfo = P}) ->
+    Page = case P of
+               "/index.yaws"         -> index;
+               "/buy.yaws"           -> buy;
+               "/logout.yaws"        -> logout;
+               "/shopcart_form.yaws" -> formupdate;
+               Path -> {page, "/shoppingcart" ++ Path}
+           end,
+    case is_atom(Page) of
+        true  ->
+            login_check(A, Page);
+        false ->
+            Page
+    end.
+</pre>
+
+
+The previous entry for this wiki page:
+<blockquote>
 Yaws should serve all static files in docroot, THEN appmods. Here's why...
 
 As I made my way through all of the DOC and all that Google had to offer.... and then a few postings on Erlyweb. I became apparent to me that root-appmod is a bad thing. In fact, with the exception of ONE edge use-case there is no real use. But first some background:
@@ -56,4 +143,5 @@ PPS: it would be nice if there were some real doc on the yaws.conf:mod_rewrite
 
 PPPS: it would be nice if there were a {yssi,"file.yaws", Bindings}
 
-FWIW: no_appmod + mod_rewrite + binding = root_appmod 
+FWIW: no_appmod + mod_rewrite + binding = root_appmod
+</blockquote>
