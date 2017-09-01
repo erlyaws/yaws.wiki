@@ -1,7 +1,7 @@
 * [[Setup cgit]]
 * [[Two-mode]]
 * [[Yaws and trac]]
-* [[ Yaws and gitweb]]
+* "Yaws and gitweb":../-Yaws-and-gitweb
 * [[Rewrite module]]
 * [[Root appmod]]
 * [[RSS]]
